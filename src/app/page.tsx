@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Download, ChevronDown, ChevronUp, Zap, Clock, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { Download, ChevronDown, ChevronUp, Zap, Clock, AlertTriangle, ShieldCheck, Layers, Package, Orbit, LineChart, AreaChart, GitMerge, CheckCircle, TrendingUp, Users, AlertCircle, Cloud, BrainCircuit, ShieldAlert } from 'lucide-react';
 import Navbar from "@/components/Navbar"
 
 export default function Home() {
@@ -21,8 +21,8 @@ export default function Home() {
   const changeFailureRateText = "Change Failure Rate is the percentage of deployments that cause a failure in production, such as a service impairment or rollback. A low change failure rate is a strong indicator of quality and stability. High-performing teams typically have a failure rate of 0-15%, demonstrating the effectiveness of their testing and quality assurance practices.";
   const mttrText = "Mean Time to Recovery (MTTR) measures how long it takes to restore service after a production failure. This is a critical indicator of a team's ability to respond to and resolve incidents. Low MTTR values, often less than an hour for elite performers, show that a team can quickly detect, diagnose, and fix issues, minimizing customer impact.";
   const challengesText = "Implementing a meaningful metrics program comes with its own set of challenges. Organizations often struggle with 'vanity metrics' that look good but offer no real insight. Other hurdles include tool fragmentation, lack of context for data, and resistance from teams who may view metrics as a judgment rather than a tool for improvement. Overcoming these requires a clear strategy, the right tools, and a culture of trust and continuous learning.";
-  const toolsText = "A variety of tools can be used to track DevOps metrics. CI/CD platforms like Jenkins, GitLab CI, and CircleCI provide data on deployment frequency and lead time. Monitoring and observability tools such as Prometheus, Grafana, Datadog, and New Relic are essential for tracking MTTR and change failure rates by providing real-time insights into application performance and stability. Integrating these tools provides a holistic view of the DevOps pipeline.";
   const conclusionText = "In conclusion, DevOps metrics are not just numbers; they are the pulse of an organization's software delivery capability. By focusing on a balanced set of key metrics like those identified by DORA, teams can gain actionable insights to drive meaningful improvements. The journey requires a thoughtful approach to selecting metrics, a commitment to overcoming implementation challenges, and a culture that values data-driven decision-making. When used effectively, metrics can transform a DevOps initiative from a set of practices into a powerful engine for business success.";
+  const challengesAndFutureText = "Challenges included integrating disparate data sources and fostering a data-driven culture. Future enhancements will focus on incorporating machine learning for predictive analytics, adopting advanced Application Performance Monitoring (APM) for deeper insights, and extending our metrics framework to support a multi-cloud strategy for greater resilience and flexibility.";
 
   return (
     <div className="flex flex-col min-h-screen bg-background font-body">
@@ -124,20 +124,81 @@ export default function Home() {
                 </div>
               </CardContent>
 
-              {/* Challenges Section */}
-              <CardContent className="px-6 md:px-10 pb-8">
-                <h3 className="text-2xl font-semibold text-accent mb-4">Challenges in Implementation</h3>
-                 <p className="text-base text-foreground/80 leading-relaxed text-justify">
-                  {challengesText}
-                </p>
+              {/* Technologies Used Section */}
+              <CardContent id="technologies" className="px-6 md:px-10 pb-8">
+                <h3 className="text-2xl font-semibold text-accent mb-4">Technologies Used</h3>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 text-center">
+                  <div className="flex flex-col items-center space-y-2">
+                    <Layers className="h-10 w-10 text-primary" />
+                    <span className="text-sm font-medium text-foreground/80">Jenkins</span>
+                  </div>
+                  <div className="flex flex-col items-center space-y-2">
+                    <Package className="h-10 w-10 text-primary" />
+                    <span className="text-sm font-medium text-foreground/80">Docker</span>
+                  </div>
+                  <div className="flex flex-col items-center space-y-2">
+                    <Orbit className="h-10 w-10 text-primary" />
+                    <span className="text-sm font-medium text-foreground/80">Kubernetes</span>
+                  </div>
+                  <div className="flex flex-col items-center space-y-2">
+                    <LineChart className="h-10 w-10 text-primary" />
+                    <span className="text-sm font-medium text-foreground/80">Prometheus</span>
+                  </div>
+                  <div className="flex flex-col items-center space-y-2">
+                    <AreaChart className="h-10 w-10 text-primary" />
+                    <span className="text-sm font-medium text-foreground/80">Grafana</span>
+                  </div>
+                  <div className="flex flex-col items-center space-y-2">
+                    <ShieldAlert className="h-10 w-10 text-primary" />
+                    <span className="text-sm font-medium text-foreground/80">DevSecOps</span>
+                  </div>
+                </div>
               </CardContent>
-              
-              {/* Tools Section */}
-              <CardContent className="px-6 md:px-10 pb-8">
-                <h3 className="text-2xl font-semibold text-accent mb-4">Tools and Technologies</h3>
-                 <p className="text-base text-foreground/80 leading-relaxed text-justify">
-                  {toolsText}
-                </p>
+
+              {/* Results Section */}
+              <CardContent id="results" className="px-6 md:px-10 pb-8">
+                <h3 className="text-2xl font-semibold text-accent mb-4">Results</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="flex items-center space-x-4">
+                    <CheckCircle className="h-8 w-8 text-green-500" />
+                    <p className="text-base text-foreground/80">60% reduction in deployment time</p>
+                  </div>
+                  <div className="flex items-center space-x-4">
+                    <TrendingUp className="h-8 w-8 text-green-500" />
+                    <p className="text-base text-foreground/80">Faster incident detection and resolution</p>
+                  </div>
+                  <div className="flex items-center space-x-4">
+                    <CheckCircle className="h-8 w-8 text-green-500" />
+                    <p className="text-base text-foreground/80">Improved system uptime via Kubernetes</p>
+                  </div>
+                  <div className="flex items-center space-x-4">
+                    <Users className="h-8 w-8 text-green-500" />
+                    <p className="text-base text-foreground/80">Enhanced collaboration among teams</p>
+                  </div>
+                  <div className="flex items-center space-x-4">
+                    <GitMerge className="h-8 w-8 text-green-500" />
+                    <p className="text-base text-foreground/80">Automated rollbacks and alerting</p>
+                  </div>
+                </div>
+              </CardContent>
+
+              {/* Challenges and Future Enhancements Section */}
+              <CardContent id="challenges" className="px-6 md:px-10 pb-8">
+                <h3 className="text-2xl font-semibold text-accent mb-4">Challenges & Future Enhancements</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div>
+                    <h4 className="text-lg font-semibold text-primary mb-2 flex items-center"><AlertCircle className="mr-2 h-5 w-5" />Challenges Faced</h4>
+                    <p className="text-base text-foreground/80 leading-relaxed text-justify">
+                      {challengesText}
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-semibold text-primary mb-2 flex items-center"><BrainCircuit className="mr-2 h-5 w-5" />Future Enhancements</h4>
+                    <p className="text-base text-foreground/80 leading-relaxed text-justify">
+                      {challengesAndFutureText}
+                    </p>
+                  </div>
+                </div>
               </CardContent>
 
                {/* Conclusion Section */}
