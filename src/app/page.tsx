@@ -37,7 +37,6 @@ export default function Home() {
             </p>
              <div className="mt-6 text-lg text-primary-foreground/80">
               <p className="font-medium">Guide Name: Dr. Arpit Jain</p>
-              <p className="font-medium">Guide Emp. Id: ____________________</p>
             </div>
           </div>
         </section>
