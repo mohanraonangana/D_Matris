@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import Navbar from "@/components/Navbar"
 
 export default function Home() {
   const abstractText = "This paper explores the critical role of DevOps metrics in modern software development and operations. Effective metrics are essential for measuring success, identifying bottlenecks, and driving continuous improvement within a DevOps culture. We delve into various categories of metrics, including deployment frequency, lead time for changes, change failure rate, and mean time to recovery (MTTR). By analyzing these key performance indicators (KPIs), organizations can gain valuable insights into their development pipeline's efficiency, stability, and overall health. The paper also discusses the challenges in implementing a robust metrics framework, such as the risk of vanity metrics and the importance of context. Furthermore, we provide practical guidance on selecting the right metrics, setting realistic benchmarks, and using data-driven feedback loops to foster a culture of high performance and accountability. Ultimately, this study aims to equip teams with the knowledge to leverage metrics as a strategic tool for optimizing their DevOps practices and delivering value to customers more effectively."
@@ -19,127 +20,140 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background font-body">
-      <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
-        <div className="max-w-4xl mx-auto">
-          <header className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-extrabold text-accent mb-4 font-headline tracking-tight">
+      <Navbar />
+      <main className="flex-grow">
+        <section 
+          className="relative bg-cover bg-center bg-no-repeat py-20 md:py-32" 
+          style={{ backgroundImage: "url('https://placehold.co/1920x1080.png')" }}
+          data-ai-hint="devops abstract"
+        >
+          <div className="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+          <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-4 font-headline tracking-tight">
               DevOps Metrics: Measuring Success and Identifying Bottlenecks
             </h1>
-            <div className="text-lg text-primary">
+            <p className="text-lg md:text-xl max-w-3xl mx-auto text-primary-foreground/90">
+              A term paper on DevOps metrics: Measuring Success and Identifying Bottlenecks
+            </p>
+             <div className="mt-6 text-lg text-primary-foreground/80">
               <p className="font-medium">Guide Name: Dr. Arpit Jain</p>
               <p className="font-medium">Guide Emp. Id: ____________________</p>
             </div>
-          </header>
+          </div>
+        </section>
 
-          <section>
-            <Accordion type="single" collapsible className="w-full bg-card rounded-lg shadow-sm border">
-              <AccordionItem value="item-1">
-                <AccordionTrigger className="text-2xl font-semibold text-accent px-6 py-4 hover:no-underline">
-                  Abstract
-                </AccordionTrigger>
-                <AccordionContent className="px-6 pb-6">
-                  <p className="text-base text-foreground/80 leading-relaxed">
-                    {abstractText}
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-2">
-                <AccordionTrigger className="text-2xl font-semibold text-accent px-6 py-4 hover:no-underline">
-                  Introduction
-                </AccordionTrigger>
-                <AccordionContent className="px-6 pb-6">
-                  <p className="text-base text-foreground/80 leading-relaxed">
-                    {introductionText}
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-3">
-                <AccordionTrigger className="text-2xl font-semibold text-accent px-6 py-4 hover:no-underline">
-                  Key DevOps Metrics (DORA)
-                </AccordionTrigger>
-                <AccordionContent className="px-6 pb-6">
-                  <p className="text-base text-foreground/80 leading-relaxed">
-                    {keyMetricsText}
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-deployment-frequency">
-                <AccordionTrigger className="text-xl font-semibold text-accent/90 px-6 py-4 hover:no-underline">
-                  Deployment Frequency
-                </AccordionTrigger>
-                <AccordionContent className="px-6 pb-6">
-                  <p className="text-base text-foreground/80 leading-relaxed">
-                    {deploymentFrequencyText}
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-               <AccordionItem value="item-lead-time">
-                <AccordionTrigger className="text-xl font-semibold text-accent/90 px-6 py-4 hover:no-underline">
-                  Lead Time for Changes
-                </AccordionTrigger>
-                <AccordionContent className="px-6 pb-6">
-                  <p className="text-base text-foreground/80 leading-relaxed">
-                    {leadTimeText}
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-               <AccordionItem value="item-cfr">
-                <AccordionTrigger className="text-xl font-semibold text-accent/90 px-6 py-4 hover:no-underline">
-                  Change Failure Rate
-                </AccordionTrigger>
-                <AccordionContent className="px-6 pb-6">
-                  <p className="text-base text-foreground/80 leading-relaxed">
-                    {changeFailureRateText}
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-               <AccordionItem value="item-mttr">
-                <AccordionTrigger className="text-xl font-semibold text-accent/90 px-6 py-4 hover:no-underline">
-                  Mean Time to Recovery (MTTR)
-                </AccordionTrigger>
-                <AccordionContent className="px-6 pb-6">
-                  <p className="text-base text-foreground/80 leading-relaxed">
-                    {mttrText}
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-tools">
-                <AccordionTrigger className="text-2xl font-semibold text-accent px-6 py-4 hover:no-underline">
-                  Tools and Technologies
-                </AccordionTrigger>
-                <AccordionContent className="px-6 pb-6">
-                  <p className="text-base text-foreground/80 leading-relaxed">
-                    {toolsText}
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-4">
-                <AccordionTrigger className="text-2xl font-semibold text-accent px-6 py-4 hover:no-underline">
-                  Challenges in Implementation
-                </AccordionTrigger>
-                <AccordionContent className="px-6 pb-6">
-                  <p className="text-base text-foreground/80 leading-relaxed">
-                    {challengesText}
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-5" className="border-b-0">
-                <AccordionTrigger className="text-2xl font-semibold text-accent px-6 py-4 hover:no-underline">
-                  Conclusion
-                </AccordionTrigger>
-                <AccordionContent className="px-6 pb-6">
-                  <p className="text-base text-foreground/80 leading-relaxed">
-                    {conclusionText}
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </section>
-        </div>
+        <section className="py-12 md:py-20">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-4xl mx-auto">
+              <Accordion type="single" collapsible className="w-full bg-card rounded-lg shadow-lg border">
+                <AccordionItem value="item-1">
+                  <AccordionTrigger className="text-2xl font-semibold text-accent px-6 py-4 hover:no-underline">
+                    Abstract
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6">
+                    <p className="text-base text-foreground/80 leading-relaxed">
+                      {abstractText}
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-2">
+                  <AccordionTrigger className="text-2xl font-semibold text-accent px-6 py-4 hover:no-underline">
+                    Introduction
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6">
+                    <p className="text-base text-foreground/80 leading-relaxed">
+                      {introductionText}
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-3">
+                  <AccordionTrigger className="text-2xl font-semibold text-accent px-6 py-4 hover:no-underline">
+                    Key DevOps Metrics (DORA)
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6">
+                    <p className="text-base text-foreground/80 leading-relaxed">
+                      {keyMetricsText}
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-deployment-frequency">
+                  <AccordionTrigger className="text-xl font-semibold text-accent/90 px-6 py-4 hover:no-underline">
+                    Deployment Frequency
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6">
+                    <p className="text-base text-foreground/80 leading-relaxed">
+                      {deploymentFrequencyText}
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+                 <AccordionItem value="item-lead-time">
+                  <AccordionTrigger className="text-xl font-semibold text-accent/90 px-6 py-4 hover:no-underline">
+                    Lead Time for Changes
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6">
+                    <p className="text-base text-foreground/80 leading-relaxed">
+                      {leadTimeText}
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+                 <AccordionItem value="item-cfr">
+                  <AccordionTrigger className="text-xl font-semibold text-accent/90 px-6 py-4 hover:no-underline">
+                    Change Failure Rate
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6">
+                    <p className="text-base text-foreground/80 leading-relaxed">
+                      {changeFailureRateText}
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+                 <AccordionItem value="item-mttr">
+                  <AccordionTrigger className="text-xl font-semibold text-accent/90 px-6 py-4 hover:no-underline">
+                    Mean Time to Recovery (MTTR)
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6">
+                    <p className="text-base text-foreground/80 leading-relaxed">
+                      {mttrText}
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-tools">
+                  <AccordionTrigger className="text-2xl font-semibold text-accent px-6 py-4 hover:no-underline">
+                    Tools and Technologies
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6">
+                    <p className="text-base text-foreground/80 leading-relaxed">
+                      {toolsText}
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-4">
+                  <AccordionTrigger className="text-2xl font-semibold text-accent px-6 py-4 hover:no-underline">
+                    Challenges in Implementation
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6">
+                    <p className="text-base text-foreground/80 leading-relaxed">
+                      {challengesText}
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-5" className="border-b-0">
+                  <AccordionTrigger className="text-2xl font-semibold text-accent px-6 py-4 hover:no-underline">
+                    Conclusion
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6">
+                    <p className="text-base text-foreground/80 leading-relaxed">
+                      {conclusionText}
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <footer className="w-full py-6 bg-background">
-        <div className="container mx-auto text-center text-muted-foreground text-sm">
+      <footer className="w-full py-6 bg-secondary">
+        <div className="container mx-auto text-center text-secondary-foreground text-sm">
           <p>Term Paper by DevOps Metrics Hub &copy; {new Date().getFullYear()}</p>
         </div>
       </footer>
