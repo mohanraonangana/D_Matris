@@ -11,7 +11,7 @@ import { Download, ChevronDown, ChevronUp, Zap, Clock, AlertTriangle, ShieldChec
 import Navbar from "@/components/Navbar"
 
 export default function Home() {
-  const [isAbstractExpanded, setIsAbstractExpanded] = useState(true);
+  const [isAbstractExpanded, setIsAbstractExpanded] = useState(false);
 
   const abstractText = "This paper explores the critical role of DevOps metrics in modern software development and operations. Effective metrics are essential for measuring success, identifying bottlenecks, and driving continuous improvement within a DevOps culture. We delve into various categories of metrics, including deployment frequency, lead time for changes, change failure rate, and mean time to recovery (MTTR). By analyzing these key performance indicators (KPIs), organizations can gain valuable insights into their development pipeline's efficiency, stability, and overall health. The paper also discusses the challenges in implementing a robust metrics framework, such as the risk of vanity metrics and the importance of context. Furthermore, we provide practical guidance on selecting the right metrics, setting realistic benchmarks, and using data-driven feedback loops to foster a culture of high performance and accountability. Ultimately, this study aims to equip teams with the knowledge to leverage metrics as a strategic tool for optimizing their DevOps practices and delivering value to customers more effectively.";
   const introductionText = "The adoption of DevOps has revolutionized the software development lifecycle by breaking down silos between development and operations teams. This cultural and professional movement emphasizes collaboration, automation, and communication to deliver software more rapidly and reliably. At the heart of a successful DevOps implementation is the ability to measure what matters. Without clear metrics, it is impossible to gauge the effectiveness of DevOps practices, identify areas for improvement, or demonstrate the value delivered to the business. This paper provides a comprehensive overview of the essential metrics that organizations should track to monitor and optimize their DevOps performance.";
@@ -29,8 +29,9 @@ export default function Home() {
       <Navbar />
       <main className="flex-grow">
         {/* Hero Section */}
-        <section id="project-title" className="relative py-24 md:py-32 bg-secondary text-center">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="project-title" className="relative py-24 md:py-32 bg-secondary text-center overflow-hidden">
+          <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
             <h1 className="text-4xl md:text-6xl font-extrabold text-accent mb-4 font-headline tracking-tight animate-fade-in-down">
               DevOps Metrics: Measuring Success and Identifying Bottlenecks
             </h1>
@@ -50,12 +51,13 @@ export default function Home() {
               </CardHeader>
 
               {/* Abstract Section */}
-              <CardContent id="abstract" className="px-6 md:px-10 pb-8">
+              <CardContent id="abstract" className="px-6 md:px-10 pb-8 border-b">
                 <div className="flex justify-between items-center mb-4 cursor-pointer" onClick={() => setIsAbstractExpanded(!isAbstractExpanded)}>
                   <h3 className="text-2xl font-semibold text-accent">Abstract</h3>
                   <div className="flex items-center">
-                     <Button variant="ghost" size="icon">
+                     <Button variant="ghost" size="icon" aria-expanded={isAbstractExpanded}>
                       {isAbstractExpanded ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+                       <span className="sr-only">Toggle Abstract</span>
                     </Button>
                     <Button variant="outline" size="sm" className="ml-4">
                       <Download className="mr-2 h-4 w-4" />
@@ -64,14 +66,14 @@ export default function Home() {
                   </div>
                 </div>
                  <div className={`transition-all duration-500 ease-in-out overflow-hidden ${isAbstractExpanded ? 'max-h-screen' : 'max-h-0'}`}>
-                  <p className="text-base text-foreground/80 leading-relaxed text-justify">
+                  <p className="text-base text-foreground/80 leading-relaxed text-justify pt-2">
                     {abstractText}
                   </p>
                 </div>
               </CardContent>
 
               {/* Introduction Section */}
-              <CardContent className="px-6 md:px-10 pb-8">
+              <CardContent className="px-6 md:px-10 py-8 border-b">
                 <h3 className="text-2xl font-semibold text-accent mb-4">Introduction</h3>
                 <p className="text-base text-foreground/80 leading-relaxed text-justify">
                   {introductionText}
@@ -79,13 +81,13 @@ export default function Home() {
               </CardContent>
 
               {/* Key Metrics Section */}
-              <CardContent className="px-6 md:px-10 pb-8">
+              <CardContent className="px-6 md:px-10 py-8 border-b">
                 <h3 className="text-2xl font-semibold text-accent mb-4">Key DevOps Metrics</h3>
                  <p className="text-base text-foreground/80 leading-relaxed text-justify mb-6">
                   {keyMetricsText}
                 </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="flex items-start space-x-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div className="flex items-start space-x-4 p-4 rounded-lg hover:bg-secondary transition-colors">
                     <div className="flex-shrink-0">
                       <Zap className="h-8 w-8 text-primary" />
                     </div>
@@ -94,7 +96,7 @@ export default function Home() {
                       <p className="text-sm text-foreground/80">{deploymentFrequencyText}</p>
                     </div>
                   </div>
-                   <div className="flex items-start space-x-4">
+                   <div className="flex items-start space-x-4 p-4 rounded-lg hover:bg-secondary transition-colors">
                     <div className="flex-shrink-0">
                       <Clock className="h-8 w-8 text-primary" />
                     </div>
@@ -103,7 +105,7 @@ export default function Home() {
                       <p className="text-sm text-foreground/80">{leadTimeText}</p>
                     </div>
                   </div>
-                   <div className="flex items-start space-x-4">
+                   <div className="flex items-start space-x-4 p-4 rounded-lg hover:bg-secondary transition-colors">
                     <div className="flex-shrink-0">
                       <AlertTriangle className="h-8 w-8 text-primary" />
                     </div>
@@ -112,7 +114,7 @@ export default function Home() {
                       <p className="text-sm text-foreground/80">{changeFailureRateText}</p>
                     </div>
                   </div>
-                   <div className="flex items-start space-x-4">
+                   <div className="flex items-start space-x-4 p-4 rounded-lg hover:bg-secondary transition-colors">
                     <div className="flex-shrink-0">
                       <ShieldCheck className="h-8 w-8 text-primary" />
                     </div>
@@ -125,74 +127,66 @@ export default function Home() {
               </CardContent>
 
               {/* Technologies Used Section */}
-              <CardContent id="technologies" className="px-6 md:px-10 pb-8">
-                <h3 className="text-2xl font-semibold text-accent mb-4">Technologies Used</h3>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 text-center">
-                  <div className="flex flex-col items-center space-y-2">
-                    <Layers className="h-10 w-10 text-primary" />
+              <CardContent id="technologies" className="px-6 md:px-10 py-8 border-b">
+                <h3 className="text-2xl font-semibold text-accent mb-6 text-center">Technologies Used</h3>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-8 text-center">
+                  <div className="flex flex-col items-center space-y-2 transform hover:scale-110 transition-transform">
+                    <Layers className="h-12 w-12 text-primary" />
                     <span className="text-sm font-medium text-foreground/80">Jenkins</span>
                   </div>
-                  <div className="flex flex-col items-center space-y-2">
-                    <Package className="h-10 w-10 text-primary" />
+                  <div className="flex flex-col items-center space-y-2 transform hover:scale-110 transition-transform">
+                    <Package className="h-12 w-12 text-primary" />
                     <span className="text-sm font-medium text-foreground/80">Docker</span>
                   </div>
-                  <div className="flex flex-col items-center space-y-2">
-                    <Orbit className="h-10 w-10 text-primary" />
+                  <div className="flex flex-col items-center space-y-2 transform hover:scale-110 transition-transform">
+                    <Orbit className="h-12 w-12 text-primary" />
                     <span className="text-sm font-medium text-foreground/80">Kubernetes</span>
                   </div>
-                  <div className="flex flex-col items-center space-y-2">
-                    <LineChart className="h-10 w-10 text-primary" />
+                  <div className="flex flex-col items-center space-y-2 transform hover:scale-110 transition-transform">
+                    <LineChart className="h-12 w-12 text-primary" />
                     <span className="text-sm font-medium text-foreground/80">Prometheus</span>
                   </div>
-                  <div className="flex flex-col items-center space-y-2">
-                    <AreaChart className="h-10 w-10 text-primary" />
+                  <div className="flex flex-col items-center space-y-2 transform hover:scale-110 transition-transform">
+                    <AreaChart className="h-12 w-12 text-primary" />
                     <span className="text-sm font-medium text-foreground/80">Grafana</span>
                   </div>
-                  <div className="flex flex-col items-center space-y-2">
-                    <ShieldAlert className="h-10 w-10 text-primary" />
+                  <div className="flex flex-col items-center space-y-2 transform hover:scale-110 transition-transform">
+                    <ShieldAlert className="h-12 w-12 text-primary" />
                     <span className="text-sm font-medium text-foreground/80">DevSecOps</span>
                   </div>
                 </div>
               </CardContent>
 
               {/* Results Section */}
-              <CardContent id="results" className="px-6 md:px-10 pb-8">
-                <h3 className="text-2xl font-semibold text-accent mb-4">Results</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="flex items-center space-x-4">
-                    <CheckCircle className="h-8 w-8 text-green-500" />
-                    <p className="text-base text-foreground/80">60% reduction in deployment time</p>
+              <CardContent id="results" className="px-6 md:px-10 py-8 border-b">
+                <h3 className="text-2xl font-semibold text-accent mb-6 text-center">Key Results</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="p-6 bg-secondary rounded-lg text-center">
+                    <CheckCircle className="h-10 w-10 text-green-500 mx-auto mb-3" />
+                    <p className="text-base font-semibold text-foreground">60% reduction in deployment time</p>
                   </div>
-                  <div className="flex items-center space-x-4">
-                    <TrendingUp className="h-8 w-8 text-green-500" />
-                    <p className="text-base text-foreground/80">Faster incident detection and resolution</p>
+                  <div className="p-6 bg-secondary rounded-lg text-center">
+                    <TrendingUp className="h-10 w-10 text-green-500 mx-auto mb-3" />
+                    <p className="text-base font-semibold text-foreground">Faster incident resolution</p>
                   </div>
-                  <div className="flex items-center space-x-4">
-                    <CheckCircle className="h-8 w-8 text-green-500" />
-                    <p className="text-base text-foreground/80">Improved system uptime via Kubernetes</p>
-                  </div>
-                  <div className="flex items-center space-x-4">
-                    <Users className="h-8 w-8 text-green-500" />
-                    <p className="text-base text-foreground/80">Enhanced collaboration among teams</p>
-                  </div>
-                  <div className="flex items-center space-x-4">
-                    <GitMerge className="h-8 w-8 text-green-500" />
-                    <p className="text-base text-foreground/80">Automated rollbacks and alerting</p>
+                  <div className="p-6 bg-secondary rounded-lg text-center">
+                    <GitMerge className="h-10 w-10 text-green-500 mx-auto mb-3" />
+                    <p className="text-base font-semibold text-foreground">Automated rollbacks & alerting</p>
                   </div>
                 </div>
               </CardContent>
 
               {/* Challenges and Future Enhancements Section */}
-              <CardContent id="challenges" className="px-6 md:px-10 pb-8">
-                <h3 className="text-2xl font-semibold text-accent mb-4">Challenges & Future Enhancements</h3>
+              <CardContent id="challenges" className="px-6 md:px-10 py-8 border-b">
+                <h3 className="text-2xl font-semibold text-accent mb-6">Challenges & Future Enhancements</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div>
+                  <div className="p-6 border rounded-lg">
                     <h4 className="text-lg font-semibold text-primary mb-2 flex items-center"><AlertCircle className="mr-2 h-5 w-5" />Challenges Faced</h4>
                     <p className="text-base text-foreground/80 leading-relaxed text-justify">
                       {challengesText}
                     </p>
                   </div>
-                  <div>
+                  <div className="p-6 border rounded-lg">
                     <h4 className="text-lg font-semibold text-primary mb-2 flex items-center"><BrainCircuit className="mr-2 h-5 w-5" />Future Enhancements</h4>
                     <p className="text-base text-foreground/80 leading-relaxed text-justify">
                       {challengesAndFutureText}
@@ -202,7 +196,7 @@ export default function Home() {
               </CardContent>
 
                {/* Conclusion Section */}
-              <CardContent className="px-6 md:px-10 pb-8">
+              <CardContent className="px-6 md:px-10 py-8">
                 <h3 className="text-2xl font-semibold text-accent mb-4">Conclusion</h3>
                  <p className="text-base text-foreground/80 leading-relaxed text-justify">
                   {conclusionText}
